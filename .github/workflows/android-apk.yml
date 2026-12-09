@@ -75,7 +75,7 @@ jobs:
             -validity 10000 \
             -dname "CN=Android Debug,O=Android,C=US"
 
- - name: Configurar Godot para Android
+      - name: Configurar Godot para Android
         run: |
           mkdir -p "$HOME/.config/godot"
 
