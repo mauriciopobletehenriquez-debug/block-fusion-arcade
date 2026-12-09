@@ -79,15 +79,42 @@ jobs:
         run: |
           godot --headless --path . --editor --quit
 
+      - name: Diagnosticar entorno Android
+        run: |
+          echo "=== VERSION GODOT ==="
+          godot --version
+
+          echo "=== JAVA ==="
+          java -version
+
+          echo "=== JAVA HOME ==="
+          echo "$JAVA_HOME"
+
+          echo "=== ANDROID SDK ==="
+          echo "$ANDROID_SDK_ROOT"
+          ls -la "$ANDROID_SDK_ROOT"
+
+          echo "=== PLANTILLAS GODOT ==="
+          ls -la "$HOME/.local/share/godot/export_templates/4.4.1.stable"
+
+          echo "=== ARCHIVO EXPORT PRESETS ==="
+          cat export_presets.cfg
+
       - name: Generar APK
         run: |
           mkdir -p build
 
-          godot --headless --path . \
+          echo "=== INICIANDO EXPORTACION ANDROID ==="
+
+          godot --headless --verbose --path . \
             --export-debug "Android" \
             build/BlockFusionArcade.apk
 
+          echo "=== VERIFICANDO APK ==="
+
           test -s build/BlockFusionArcade.apk
+
+          ls -lh build/BlockFusionArcade.apk
 
       - name: Entregar APK
         uses: actions/upload-artifact@v4
