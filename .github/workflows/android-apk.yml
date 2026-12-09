@@ -27,11 +27,71 @@ jobs:
         run: |
           wget -q https://github.com/godotengine/godot/releases/download/4.4.1-stable/Godot_v4.4.1-stable_linux.x86_64.zip
           unzip -q Godot_v4.4.1-stable_linux.x86_64.zip
-          chmod +x Godot_v4.4.1-stable_linux.x86_64
-          sudo mv Godot_v4.4.1-stable_linux.x86_64 /usr/local/bin/godot
+          sudo install -m 755 Godot_v4.4.1-stable_linux.x86_64 /usr/local/bin/godot
+          godot --version
 
       - name: Instalar plantillas Android
         run: |
           wget -q https://github.com/godotengine/godot/releases/download/4.4.1-stable/Godot_v4.4.1-stable_export_templates.tpz
           unzip -q Godot_v4.4.1-stable_export_templates.tpz
-          mkdir -p "$HOME/.
+          mkdir -p "$HOME/.local/share/godot/export_templates/4.4.1.stable"
+          cp templates/* "$HOME/.local/share/godot/export_templates/4.4.1.stable/"
+
+      - name: Preparar Android SDK
+        run: |
+          "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" \
+            "platforms;android-35" \
+            "build-tools;35.0.1" \
+            "platform-tools"
+
+      - name: Configurar Godot
+        run: |
+          mkdir -p "$HOME/.config/godot"
+
+          printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/java_sdk_path = "%s"\nexport/android/android_sdk_path = "%s"\n' \
+            "$JAVA_HOME" "$ANDROID_SDK_ROOT" \
+            > "$HOME/.config/godot/editor_settings-4.tres"
+
+      - name: Crear firma de prueba
+        run: |
+          mkdir -p "$HOME/.android"
+
+          keytool -genkeypair \
+            -keystore "$HOME/.android/debug.keystore" \
+            -alias androiddebugkey \
+            -storepass android \
+            -keypass android \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -dname "CN=Android Debug,O=Android,C=US"
+
+      - name: Verificar archivos
+        run: |
+          test -f project.godot
+          test -f Main.gd
+          test -f Main.tscn
+          test -f export_presets.cfg
+          test -f assets/arcade_background.png
+          echo "Archivos encontrados correctamente"
+
+      - name: Importar videojuego
+        run: |
+          godot --headless --path . --editor --quit
+
+      - name: Generar APK
+        run: |
+          mkdir -p build
+
+          godot --headless --path . \
+            --export-debug "Android" \
+            build/BlockFusionArcade.apk
+
+          test -s build/BlockFusionArcade.apk
+
+      - name: Entregar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: BlockFusionArcade-Android
+          path: build/BlockFusionArcade.apk
+          if-no-files-found: error
