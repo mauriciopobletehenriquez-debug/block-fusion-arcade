@@ -44,16 +44,6 @@ jobs:
           test -s "$HOME/.local/share/godot/export_templates/4.4.1.stable/android_debug.apk"
           test -s "$HOME/.local/share/godot/export_templates/4.4.1.stable/android_release.apk"
 
-      - name: Preparar Android SDK
-        run: |
-          sdkmanager --sdk_root="$ANDROID_SDK_ROOT" --licenses </dev/null || true
-          sdkmanager --sdk_root="$ANDROID_SDK_ROOT" \
-            "platforms;android-35" \
-            "build-tools;35.0.1" \
-            "platform-tools"
-          test -d "$ANDROID_SDK_ROOT/platforms/android-35"
-          test -d "$ANDROID_SDK_ROOT/build-tools/35.0.1"
-
       - name: Crear firma de depuración
         run: |
           mkdir -p "$HOME/.android"
