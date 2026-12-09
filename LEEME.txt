@@ -1,0 +1,26 @@
+BLOCK FUSION ARCADE - PROTOTIPO JUGABLE V0.1
+
+INICIO EN WINDOWS
+1. Descarga Godot 4.2 o superior (version estandar).
+2. Descomprime este archivo ZIP.
+3. Abre Godot > Importar > selecciona project.godot.
+4. Presiona F6/F5 o el boton Ejecutar para jugar.
+5. Arrastra las piezas de abajo al tablero con mouse o pantalla tactil.
+
+INCLUYE
+- Tablero 8x8 y 15 figuras diferentes.
+- Tres piezas por turno; se renuevan al usar las tres.
+- Limpieza simultanea de filas y columnas completas.
+- Puntos, bonificaciones de combo y record persistente.
+- Reinicio, ayuda, pantalla de fin de partida.
+- Fondo arcade y colores brillantes.
+- Preparado para exportacion Android desde Godot con Android SDK y plantillas de exportacion.
+
+NO INCLUYE TODAVIA
+- APK compilado, anuncios reales, compras internas, audio ni servicios de analitica.
+- No se ha ejecutado en Godot en este entorno: requiere validacion en tu PC.
+
+SIGUIENTE ITERACION
+- Probar sensacion de arrastre en Android, animaciones, sonido, balance y monetizacion.
+
+Visual in this file was generated with Microsoft Copilot.
